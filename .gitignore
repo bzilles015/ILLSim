@@ -3,3 +3,6 @@ build/*
 tests/screens/_*
 *.bak
 ~$*
+
+# local backup targets (personal paths)
+tools/publish-targets.local.ps1

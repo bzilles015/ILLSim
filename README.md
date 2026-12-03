@@ -9,6 +9,8 @@ Mark the uncertain cells in your model, mark the results you care about, click R
 
 **Status: v0.6 (all phases of SPEC.md).** Ten distributions, correlation between inputs, Latin Hypercube sampling, a progress window, result charts, a sensitivity (tornado) sheet, the Attrition Helper, a Settings window and an option to keep results in your model, built and tested (214 checks).
 
+**Requires:** Excel for Windows (desktop). It is VBA with a custom ribbon, so it does not run in Excel for Mac or Excel on the web.
+
 **Learn it:** [`docs\ILLSim_User_Guide.pdf`](docs/ILLSim_User_Guide.pdf) (every button), [`docs\ILLSim_FPA_Cookbook.pdf`](docs/ILLSim_FPA_Cookbook.pdf) (worked FP&A cases), and six ready-made [example workbooks](examples/README.md) that also explain what the add-in does and how to read the results.
 
 ## Use it
