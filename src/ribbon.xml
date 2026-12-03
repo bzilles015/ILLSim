@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ILLSim ribbon tab (Office 2010+ customUI14).
+  - Buttons:  tag = the command passed to SimCmd; onAction=SimRib_Action runs it.
+  - image="x" = assets\icons\x.png (added by build.ps1).  Large buttons use x_L (64 px).
+  - Greyed buttons (enabled="false") are planned for a later phase (see SPEC.md).
+  - KeyTips: Alt, then IS opens this tab; each control has its own letters.
+-->
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="SimRib_OnLoad">
+  <ribbon>
+    <tabs>
+      <tab id="tabILLSim" label="ILLSim" keytip="IS">
+
+        <!-- ============================== SETUP ============================== -->
+        <group id="gSetup" label="Setup" image="grp_setup_L">
+          <button id="btnAddInput" label="Add Input" size="large" image="addin_L" tag="AddInput" keytip="AI"
+                  onAction="SimRib_Action" screentip="Add Input"
+                  supertip="Make the selected typed-in number random. Pick a distribution and its parameters."/>
+          <button id="btnAddOutput" label="Add Output" size="large" image="addout_L" tag="AddOutput" keytip="AO"
+                  onAction="SimRib_Action" screentip="Add Output"
+                  supertip="Track the selected result cell (headcount, total cost, revenue...) in every iteration."/>
+          <button id="btnGuide" label="Which Distribution?" size="large" image="guide_L" tag="Guide" keytip="WD"
+                  onAction="SimRib_Action" screentip="Which Distribution?"
+                  supertip="A plain-English cheat sheet: when to use Normal, Lognormal, PERT, Triangular, Uniform, Discrete, Bernoulli, Binomial, Poisson or Beta."/>
+          <button id="btnManager" label="Manager" size="large" image="mgr_L" tag="Manager" keytip="MG"
+                  onAction="SimRib_Action" screentip="Manager"
+                  supertip="One list of every input and output: go to a cell, edit it, turn it off, or remove it."/>
+          <button id="btnClear" label="Clear Setup" size="large" image="clear_L" tag="ClearSetup" keytip="CS"
+                  onAction="SimRib_Action" screentip="Clear Setup"
+                  supertip="Remove all ILLSim inputs and outputs from this workbook. Your numbers are not changed."/>
+          <button id="btnCorr" label="Correlations" size="large" image="corr_L" tag="Correlations" keytip="CO"
+                  onAction="SimRib_Action" screentip="Correlations"
+                  supertip="Link two inputs so they move together or against each other (growth and churn, say). Each keeps its own distribution."/>
+          <toggleButton id="btnMarkers" label="Markers" size="large" image="markers_L" tag="ToggleMarkers" keytip="MK"
+                  onAction="SimRib_Toggle" getPressed="SimRib_Pressed" screentip="Cell Markers"
+                  supertip="Show purple (input) and green (output) fills on your cells. Done with conditional formatting, so your own formatting is untouched."/>
+        </group>
+
+        <!-- ============================== RUN ============================== -->
+        <group id="gRun" label="Run" image="grp_run_L">
+          <editBox id="edtIter" label="Iterations" sizeString="1,000,000,000" maxLength="9" keytip="IT"
+                   getText="SimRib_GetIter" onChange="SimRib_SetIter" screentip="Iterations"
+                   supertip="How many times to recalculate the model. 5,000 is a good start; more gives smoother results."/>
+          <checkBox id="chkLhs" label="Latin Hypercube" tag="ToggleLhs" keytip="LH"
+                    onAction="SimRib_Toggle" getPressed="SimRib_PressedLhs" screentip="Latin Hypercube sampling"
+                    supertip="Spreads the random draws evenly instead of purely at random, so results settle with fewer iterations."/>
+          <button id="btnRun" label="Run Simulation" size="large" image="run_L" tag="RunSim" keytip="RN"
+                  onAction="SimRib_Action" screentip="Run Simulation"
+                  supertip="Draw random inputs, recalculate, and record the outputs. Press Esc to stop. Inputs are always restored."/>
+          <button id="btnQuick" label="Quick Run" size="large" image="quick_L" tag="QuickRun" keytip="QR"
+                  onAction="SimRib_Action" screentip="Quick Run (1,000)"
+                  supertip="A fast 1,000-iteration test run, whatever the Iterations box says."/>
+        </group>
+
+        <!-- ============================== RESULTS ============================== -->
+        <group id="gResults" label="Results" image="grp_results_L">
+          <button id="btnResults" label="Open Last Results" size="large" image="results_L" tag="OpenResults" keytip="OR"
+                  onAction="SimRib_Action" screentip="Open Last Results"
+                  supertip="Jump to the results workbook from the last run."/>
+        </group>
+
+        <!-- ============================== TOOLS ============================== -->
+        <group id="gTools" label="Tools" image="grp_tools_L">
+          <button id="btnRestore" label="Restore Inputs" size="large" image="restore_L" tag="RestoreInputs" keytip="RI"
+                  onAction="SimRib_Action" screentip="Restore Inputs"
+                  supertip="Put every random input back to the value it had before the last run (use this if Excel crashed mid-run)."/>
+          <button id="btnAttrition" label="Attrition Helper" size="large" image="attrition_L" tag="Attrition" keytip="AT"
+                  onAction="SimRib_Action" screentip="Attrition Helper"
+                  supertip="Turn headcount and annual attrition % into a Binomial input: one cell for the year, or a row of 12 cells for the months."/>
+          <button id="btnSettings" label="Settings" size="large" image="settings_L" tag="Settings" keytip="ST"
+                  onAction="SimRib_Action" screentip="Settings"
+                  supertip="Iterations, seed, sampling method, where results go, and presets."/>
+          <button id="btnHelp" label="Help" size="large" image="help_L" tag="Help" keytip="HP"
+                  onAction="SimRib_Action" screentip="Help"/>
+        </group>
+
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>

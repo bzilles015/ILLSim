@@ -1,0 +1,5 @@
+build/*
+!build/.gitkeep
+tests/screens/_*
+*.bak
+~$*

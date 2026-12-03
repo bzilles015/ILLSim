@@ -1,0 +1,383 @@
+{
+  "00-starter": {
+    "target": 100000,
+    "output": "Revenue",
+    "mean": 100161.36551352701,
+    "sd": 15267.950478745932,
+    "min": 51594.73725351159,
+    "p5": 76611.37585467297,
+    "p10": 80835.3657838202,
+    "p25": 88955.68448122952,
+    "p50": 99172.59524959227,
+    "p75": 110807.88400954971,
+    "p90": 120799.1409345446,
+    "p95": 126737.49672277192,
+    "max": 157623.41136093592,
+    "below": 0.5204,
+    "above": 0.4796,
+    "iterations": 10000.0,
+    "output2": null,
+    "drivers": [
+      {
+        "input": "Volume",
+        "rho": 0.761,
+        "share": 0.607
+      },
+      {
+        "input": "Price",
+        "rho": 0.612,
+        "share": 0.393
+      }
+    ],
+    "inputs": [
+      {
+        "name": "Price",
+        "dist": "Normal",
+        "params": "mean 100, sd 10"
+      },
+      {
+        "name": "Volume",
+        "dist": "Uniform",
+        "params": "min 800, max 1200"
+      }
+    ]
+  },
+  "01-headcount": {
+    "target": 425,
+    "output": "Ending headcount",
+    "mean": 422.50772910910587,
+    "sd": 9.717253224143429,
+    "min": 383.7733721287512,
+    "p5": 405.336550353681,
+    "p10": 409.27296262714543,
+    "p25": 415.8769230958897,
+    "p50": 423.2289826259565,
+    "p75": 429.8148828811948,
+    "p90": 434.73400220928414,
+    "p95": 437.1792127090794,
+    "max": 445.44105563326116,
+    "below": 0.568,
+    "above": 0.43200000000000005,
+    "iterations": 10000.0,
+    "output2": "Gap to budget headcount",
+    "mean2": -2.492270890895163,
+    "sd2": 9.717253224143453,
+    "p10_2": -15.727037372854543,
+    "p50_2": -1.7710173740434811,
+    "p90_2": 9.73400220928416,
+    "drivers": [
+      {
+        "input": "Time to hire (months)",
+        "rho": -0.944,
+        "share": 0.91
+      },
+      {
+        "input": "Leavers in the year",
+        "rho": -0.297,
+        "share": 0.09
+      }
+    ],
+    "inputs": [
+      {
+        "name": "Leavers in the year",
+        "dist": "Binomial",
+        "params": "n 400, p 0.12"
+      },
+      {
+        "name": "Time to hire (months)",
+        "dist": "PERT",
+        "params": "min 1, likely 2.5, max 5"
+      }
+    ]
+  },
+  "02-comp": {
+    "target": 47500000,
+    "output": "Total comp cost",
+    "mean": 47764930.00878794,
+    "sd": 706360.0436945676,
+    "min": 45149404.74848216,
+    "p5": 46569558.56424988,
+    "p10": 46841736.994614065,
+    "p25": 47294756.44748467,
+    "p50": 47775929.98663886,
+    "p75": 48245907.636424355,
+    "p90": 48664707.24177152,
+    "p95": 48903700.991412215,
+    "max": 50667970.098691516,
+    "below": 0.3463,
+    "above": 0.6537,
+    "iterations": 10000.0,
+    "output2": "Variance to budget",
+    "mean2": 264930.00878796366,
+    "sd2": 706360.0436945668,
+    "p10_2": -658263.005385939,
+    "p50_2": 275929.9866388589,
+    "p90_2": 1164707.2417715185,
+    "drivers": [
+      {
+        "input": "Benefits and tax load %",
+        "rho": 0.814,
+        "share": 0.687
+      },
+      {
+        "input": "New hire start slip (months)",
+        "rho": -0.495,
+        "share": 0.254
+      },
+      {
+        "input": "Merit increase %",
+        "rho": 0.24,
+        "share": 0.059
+      }
+    ],
+    "inputs": [
+      {
+        "name": "Merit increase %",
+        "dist": "Triangular",
+        "params": "min 0.02, likely 0.03, max 0.045"
+      },
+      {
+        "name": "Benefits and tax load %",
+        "dist": "Normal",
+        "params": "mean 0.22, sd 0.015"
+      },
+      {
+        "name": "New hire start slip (months)",
+        "dist": "Discrete",
+        "params": "4 values"
+      }
+    ]
+  },
+  "03-vendor": {
+    "target": 2000000,
+    "output": "Annual cloud spend",
+    "mean": 1969245.2751407428,
+    "sd": 484589.5349332204,
+    "min": 846463.011389529,
+    "p5": 1292112.230936275,
+    "p10": 1403547.766270962,
+    "p25": 1625155.8084872407,
+    "p50": 1908247.8428793494,
+    "p75": 2248473.0206779526,
+    "p90": 2611684.7012406043,
+    "p95": 2849828.83318627,
+    "max": 4816380.046507168,
+    "below": 0.5739,
+    "above": 0.42610000000000003,
+    "iterations": 10000.0,
+    "output2": null,
+    "drivers": [
+      {
+        "input": "Monthly usage (units)",
+        "rho": 0.94,
+        "share": 0.893
+      },
+      {
+        "input": "Renewal price per unit",
+        "rho": 0.309,
+        "share": 0.096
+      },
+      {
+        "input": "Commit discount %",
+        "rho": -0.1,
+        "share": 0.01
+      }
+    ],
+    "inputs": [
+      {
+        "name": "Monthly usage (units)",
+        "dist": "Lognormal",
+        "params": "mean 8000, sd 2000"
+      },
+      {
+        "name": "Renewal price per unit",
+        "dist": "Uniform",
+        "params": "min 18, max 24"
+      },
+      {
+        "name": "Commit discount %",
+        "dist": "Triangular",
+        "params": "min 0.05, likely 0.1, max 0.15"
+      }
+    ]
+  },
+  "04-revenue-independent": {
+    "target": 23500000,
+    "output": "Ending ARR",
+    "mean": 23137045.165124074,
+    "sd": 1309144.6774101988,
+    "min": 18614103.760593172,
+    "p5": 20993597.08359902,
+    "p10": 21463237.718773402,
+    "p25": 22233690.414534286,
+    "p50": 23133994.703036092,
+    "p75": 24016071.80748591,
+    "p90": 24795881.40741477,
+    "p95": 25318275.88579877,
+    "max": 27695121.464701377,
+    "below": 0.6086,
+    "above": 0.39139999999999997,
+    "iterations": 10000.0,
+    "output2": "Net ARR growth %",
+    "mean2": 0.15685225825620774,
+    "sd2": 0.06545723387050997,
+    "p10_2": 0.07316188593867008,
+    "p50_2": 0.1566997351518047,
+    "p90_2": 0.23979407037073858,
+    "drivers": [
+      {
+        "input": "New business growth %",
+        "rho": 0.912,
+        "share": 0.855
+      },
+      {
+        "input": "Churn %",
+        "rho": -0.341,
+        "share": 0.12
+      },
+      {
+        "input": "Price uplift %",
+        "rho": 0.156,
+        "share": 0.025
+      }
+    ],
+    "inputs": [
+      {
+        "name": "New business growth %",
+        "dist": "Normal",
+        "params": "mean 0.25, sd 0.06"
+      },
+      {
+        "name": "Churn %",
+        "dist": "Beta",
+        "params": "alpha 24, beta 176"
+      },
+      {
+        "name": "Price uplift %",
+        "dist": "Triangular",
+        "params": "min 0, likely 0.03, max 0.06"
+      }
+    ]
+  },
+  "04-revenue": {
+    "target": 23500000,
+    "output": "Ending ARR",
+    "mean": 23139269.905631077,
+    "sd": 1517864.6890442895,
+    "min": 17973031.89866668,
+    "p5": 20645444.96920468,
+    "p10": 21201549.23107272,
+    "p25": 22097369.176303968,
+    "p50": 23141393.613316488,
+    "p75": 24156841.950351156,
+    "p90": 25076628.463482574,
+    "p95": 25640595.094921824,
+    "max": 28435679.88405339,
+    "below": 0.5905,
+    "above": 0.4095,
+    "iterations": 10000.0,
+    "output2": "Net ARR growth %",
+    "mean2": 0.15696349528155498,
+    "sd2": 0.07589323445221434,
+    "p10_2": 0.06007746155363605,
+    "p50_2": 0.15706968066582438,
+    "p90_2": 0.2538314231741288,
+    "drivers": [
+      {
+        "input": "New business growth %",
+        "rho": 0.95,
+        "share": 0.636
+      },
+      {
+        "input": "Churn %",
+        "rho": -0.706,
+        "share": 0.351
+      },
+      {
+        "input": "Price uplift %",
+        "rho": 0.132,
+        "share": 0.012
+      }
+    ],
+    "inputs": [
+      {
+        "name": "New business growth %",
+        "dist": "Normal",
+        "params": "mean 0.25, sd 0.06"
+      },
+      {
+        "name": "Churn %",
+        "dist": "Beta",
+        "params": "alpha 24, beta 176"
+      },
+      {
+        "name": "Price uplift %",
+        "dist": "Triangular",
+        "params": "min 0, likely 0.03, max 0.06"
+      }
+    ]
+  },
+  "05-risk": {
+    "target": 10800000,
+    "output": "Total cost",
+    "mean": 10427333.456140835,
+    "sd": 340881.41326025483,
+    "min": 9608742.730844155,
+    "p5": 10018029.394394528,
+    "p10": 10085010.804644858,
+    "p25": 10200760.372221384,
+    "p50": 10344469.83483011,
+    "p75": 10535867.212088764,
+    "p90": 11015198.628865879,
+    "p95": 11176874.663148476,
+    "max": 11731279.581567874,
+    "below": 0.8512,
+    "above": 0.14880000000000004,
+    "iterations": 10000.0,
+    "output2": null,
+    "drivers": [
+      {
+        "input": "Customer lost? (1 = yes)",
+        "rho": 0.619,
+        "share": 0.43
+      },
+      {
+        "input": "Contract overrun",
+        "rho": 0.499,
+        "share": 0.28
+      },
+      {
+        "input": "USD per EUR",
+        "rho": 0.445,
+        "share": 0.222
+      },
+      {
+        "input": "Hire delay (months)",
+        "rho": 0.246,
+        "share": 0.068
+      }
+    ],
+    "inputs": [
+      {
+        "name": "Customer lost? (1 = yes)",
+        "dist": "Bernoulli",
+        "params": "p 0.15"
+      },
+      {
+        "name": "Hire delay (months)",
+        "dist": "Discrete",
+        "params": "3 values"
+      },
+      {
+        "name": "USD per EUR",
+        "dist": "Normal",
+        "params": "mean 1.08, sd 0.04"
+      },
+      {
+        "name": "Contract overrun",
+        "dist": "Triangular",
+        "params": "min 0, likely 150000, max 600000"
+      }
+    ]
+  }
+}
