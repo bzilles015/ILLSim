@@ -1,6 +1,11 @@
-# ILLSim
+<p align="center"><img src="assets/logo-512.png" width="128" alt="ILLSim logo"></p>
 
-Monte Carlo simulation for Excel. A separate add-in from ILLXL, same look and feel, its own ribbon tab.
+# ILLSim
+### The Illest Monte Carlo Add-In for Excel
+
+**Turn one guess into a range of outcomes. 10 distributions. Zero cost. All ILL.**
+
+Mark the uncertain cells in your model, mark the results you care about, click Run. ILLSim recalculates your workbook thousands of times and tells you the odds: "80% chance it lands between X and Y, 35% chance we beat budget, and this assumption drives most of it." Built for FP&A (headcount, attrition, comp, vendor spend, revenue). Free, open source, its own ribbon tab, same look and feel as ILLXL.
 
 **Status: v0.6 (all phases of SPEC.md).** Ten distributions, correlation between inputs, Latin Hypercube sampling, a progress window, result charts, a sensitivity (tornado) sheet, the Attrition Helper, a Settings window and an option to keep results in your model, built and tested (214 checks).
 
